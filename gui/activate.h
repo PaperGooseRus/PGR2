@@ -4,10 +4,10 @@
 #include <gtk/gtk.h>
 
 /**
- * \brief   КОЛБЭК АКТИВАЦИИ
- * \param   GtkApplication *_application - УКАЗАТЕЛЬ НА ПРИЛОЖЕНИЕ К КОТОРОМУ ОТНОСИТСЯ ДАННЫЙ КОЛБЭК
- * \param   gpointer user_data - ПЕРЕМЕННЫЕ ...
- * \return  NULL
+ * \brief   Колбэк активации GTK4-приложения: создаёт и отображает главное окно.
+ * \param   _application Указатель на GtkApplication, к которому относится колбэк.
+ * \param   user_data    Пользовательские данные, переданные при подключении сигнала
+ *                       (не используются).
  */
 void activate(GtkApplication *_application, gpointer user_data);
 

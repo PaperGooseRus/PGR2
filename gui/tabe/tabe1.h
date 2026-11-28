@@ -3,6 +3,10 @@
 
 #include <gtk/gtk.h>
 
+/**
+ * \brief   Создаёт и наполняет данными вкладку "Информация о системе".
+ * \return  Указатель на виджет-таблицу с данными о системе.
+ */
 GtkWidget* create_filling_tab1(void);
 
 #endif // TABE_1_H
