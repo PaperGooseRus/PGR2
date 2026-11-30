@@ -1,5 +1,6 @@
 #include "activate.h"
 #include "tabe1.h"
+#include "tabe2.h"
 
 /**
  * \brief   Создаёт страницу (вкладку) и добавляет её в notebook.
@@ -48,7 +49,8 @@ static GtkWidget *create_notebook(void) {
     // create_filling_tab1() в свою очередь создаёт таблицу с информацией
     // о GCC/G++ (см. tabe1.c). Порядок вызовов важен: notebook должен
     // существовать до добавления страницы, а содержимое — до вызова create_page().
-    create_page(notebook_, "ИНФОРМАЦИЯ О СИСТЕМЕ", create_filling_tab1());
+    create_page(notebook_, "ИНФОРМАЦИЯ ОБ ИНСТРУМЕНТАХ", create_filling_tab1());
+    create_page(notebook_, "ИНФОРМАЦИЯ О СИСТЕМЕ", create_filling_tab2());
 
     // Возвращаем готовый notebook. Владение виджетом переходит к вызывающему
     // (activate()), который поместит его в окно через gtk_window_set_child().

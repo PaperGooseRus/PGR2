@@ -3,34 +3,6 @@
 #include "system.h"
 
 /**
- * \brief   Проверяет окружение: получает версии компиляторов GCC и G++
- *          и сохраняет вывод в лог-файл.
- */
-void check_environment(void) {
-
-    // Запускаем "gcc --version" и дописываем вывод в лог-файл.
-    // "2>&1" — это перенаправление stderr в stdout средствами cmd.exe:
-    // без него сообщения об ошибках (например, «gcc не найден») ушли бы
-    // в отдельный поток и не попали бы в лог. system_run() сам захватывает
-    // объединённый stdout+stderr через pipe и записывает в файл команду,
-    // её вывод и код завершения — так в одном месте видно и что запускали,
-    // и что получили, и чем закончилось.
-    system_run(
-        "gcc --version 2>&1",
-        "data/system_log.txt"
-    );
-
-    // То же самое для g++ — проверяем второй компилятор.
-    // Вызовы независимы: если gcc отсутствует, g++ всё равно будет проверен.
-    // Лог открывается в режиме дозаписи ("ab"), поэтому второй вызов не
-    // затирает результат первого, а дописывает новый блок ниже.
-    system_run(
-        "g++ --version 2>&1",
-        "data/system_log.txt"
-    );
-}
-
-/**
  * \brief   Создаёт и наполняет данными вкладку "Информация о системе".
  * \return  Указатель на виджет-таблицу с данными о системе.
  */
@@ -49,47 +21,258 @@ GtkWidget* create_filling_tab1(void) {
         "ВКЛЮЧЕНИЕ В PATH"
     };
 
+    const char* tools_[] = {
+        "addr2line", 
+        "adig",
+        "ahost", 
+        "amdgpu-arch",
+        "ar",
+        "as",
+        "asn1Coding",
+        "asn1Decoding",
+        "asn1Parser",
+        "bomtool",
+        "brotli",
+        "bsdcat",
+        "bsdcpio",
+        "bsdtar",
+        "bsdunzip",
+        "bunzip2",
+        "bzcat",
+        "bzip2",
+        "bzip2recover",
+        "c++",
+        "c++filt",
+        "cc",
+        "certtool",
+        "clang",
+        "clang++",
+        "clang-apply-replacements",
+        "clang-change-namespace",
+        "clang-check", 
+        "clang-cl",
+        "clang-cpp",
+        "clangd",
+        "clang-doc",
+        "clang-extdef-mapping",
+        "clang-format",
+        "clang-include-cleaner",
+        "clang-include-fixer",
+        "clang-installapi",
+        "clang-linker-wrapper",
+        "clang-move",
+        "clang-nvlink-wrapper",
+        "clang-offload-bundler",
+        "clang-query",
+        "clang-refactor",
+        "clang-reorder-fields",
+        "clang-repl",
+        "clang-scan-deps",
+        "clang-sycl-linker",
+        "clang-tblgen",
+        "clang-tidy",
+        "cmake",
+        "copydatabase",
+        "cpack",
+        "cpp",
+        "cppcheck",
+        "cppcheck-gui",
+        "ctest",
+        "curl",
+        "dbhash",
+        "derb",
+        "diagtool",
+        "dlltool", 
+        "dllwrap",
+        "doxygen",
+        "doxyindexer",
+        "doxyparse",
+        "doxysearch.cgi",
+        "doxywizard",
+        "ed2k-link",
+        "edit_test",
+        "edit_test_dll",
+        "edonr256-hash",
+        "edonr512-hash",
+        "elfedit",
+        "envsubst",
+        "escapesrc",
+        "find-all-symbols",
+        "g++",
+        "gcc",
+        "gcc-ar",
+        "gcc-nm",
+        "gcc-ranlib",
+        "gcov",
+        "gcov-dump",
+        "gcov-tool",
+        "gdb",
+        "gdb-multiarch",
+        "gdbserver",
+        "gdbserver-multiarch",
+        "genbrk",
+        "genccode",
+        "gencfu",
+        "gencmn",
+        "gencnval",
+        "gendef",
+        "gendict",
+        "genidl",
+        "gennorm2", 
+        "genpeimg",
+        "genrb",
+        "gensprep",
+        "gettext",
+        "gnutls-cli",
+        "gnutls-cli-debug",
+        "gnutls-serv",
+        "gost12-256-hash",
+        "gost12-512-hash",
+        "gprof",
+        "has160-hash",
+        "icuexportdata",
+        "icuinfo",
+        "icupkg",
+        "idn2",
+        "ld.bfd",
+        "ld",
+        "lz4",
+        "lz4c",
+        "lz4cat",
+        "lzmadec",
+        "lzmainfo",
+        "magnet-link",
+        "makeconv",
+        "mingw32-make",
+        "modularize",
+        "nettle-hash",
+        "nettle-lfib-stream",
+        "nettle-pbkdf2",
+        "ngettext",
+        "ninja",
+        "nm",
+        "nvptx-arch",
+        "objcopy",
+        "objdump",
+        "ocsptool", 
+        "offload-arch",
+        "openssl",
+        "p11-kit",
+        "p11tool",
+        "pccritic",
+        "pcre2grep",
+        "pcre2test",
+        "pcregrep",
+        "pcretest",
+        "pip",
+        "pip3",
+        "pkcs1-conv",
+        "pkgconf",
+        "pkg-config",
+        "pkgdata",
+        "pp-trace",
+        "printf_gettext",
+        "printf_ngettext",
+        "psktool",
+        "psl",
+        "python",
+        "python3.14",
+        "python3.14w",
+        "python3",
+        "python3w",
+        "pythonw",
+        "pzstd",
+        "ranlib",
+        "readelf",
+        "rhash",
+        "sexp-conv",
+        "sfv-hash",
+        "showdb",
+        "showjournal",
+        "showstat4",
+        "showwal",
+        "simpleexpand", 
+        "simpleindex",
+        "simplesearch",
+        "size",
+        "spdxtool",
+        "sqldiff",
+        "sqlite3",
+        "sqlite3_analyzer",
+        "strings",
+        "strip",
+        "tclsh",
+        "tclsh86",
+        "tiger-hash",
+        "trust",
+        "tth-hash",
+        "uconv",
+        "unlz4",
+        "unxz",
+        "unzip",
+        "whirlpool-hash",
+        "widl",
+        "windmc",
+        "windres",
+        "wish",
+        "wish86",
+        "x86_64-w64-mingw32-agrep",
+        "x86_64-w64-mingw32-c++",
+        "x86_64-w64-mingw32-captoinfo",
+        "x86_64-w64-mingw32-cc",
+        "x86_64-w64-mingw32-clear",
+        "x86_64-w64-mingw32-g++",
+        "x86_64-w64-mingw32-gcc",
+        "x86_64-w64-mingw32-gcc-16.2.0",
+        "x86_64-w64-mingw32-gcc-ar",
+        "x86_64-w64-mingw32-gcc-nm",
+        "x86_64-w64-mingw32-gcc-ranlib", 
+        "x86_64-w64-mingw32-infocmp",
+        "x86_64-w64-mingw32-infotocap",
+        "x86_64-w64-mingw32-pkgconf",
+        "x86_64-w64-mingw32-pkg-config",
+        "x86_64-w64-mingw32-reset",
+        "x86_64-w64-mingw32-tabs",
+        "x86_64-w64-mingw32-tic",
+        "x86_64-w64-mingw32-toe",
+        "x86_64-w64-mingw32-tput",
+        "x86_64-w64-mingw32-tset",
+        "xapian-check",
+        "xapian-compact",
+        "xapian-delve",
+        "xapian-metadata",
+        "xapian-pos",
+        "xapian-progsrv",
+        "xapian-quest",
+        "xapian-replicate",
+        "xapian-replicate-server",
+        "xapian-tcpsrv",
+        "xmlcatalog",
+        "xmllint",
+        "xmlwf",
+        "xxhsum",
+        "xz",
+        "xzcat",
+        "xzdec",
+        "zstd"
+    };
+
     // Создаём таблицу. Внутри table_create() также сохраняет в объекте GtkGrid
     // служебное состояние (количество столбцов и номер следующей свободной
     // строки), чтобы table_add_row() могла добавлять строки без повторной
     // передачи числа столбцов.
     GtkWidget *table_ = table_create(colums, G_N_ELEMENTS(colums));
 
-    // Запускаем диагностику окружения: check_environment() вызывает
-    // system_run() для команд "gcc --version" и "g++ --version",
-    // дописывая их вывод в data/system_log.txt. Это нужно, чтобы при
-    // проблемах можно было посмотреть лог, даже если таблица покажет
-    // неверные данные. Вызов стоит после table_create(), но до добавления
-    // строк — порядок не критичен, однако так логично: сначала создаём
-    // «каркас» таблицы, затем собираем данные, затем наполняем.
-    check_environment();
+    for (size_t index = 0; index < G_N_ELEMENTS(tools_); ++index) {
+        const char *row_[] = {
+            tools_[index],
+            system_get_version(tools_[index]),
+            system_get_path(tools_[index]),
+            (system_check_program(tools_[index]) == TRUE) ? "TRUE" : "FALSE"
+        };
 
-    // Данные первой строки: GCC.
-    // Массив соответствует столбцам таблицы по порядку и длине:
-    // инструмент, версия, путь установки, признак наличия в PATH.
-    const char *row1_[] = {
-        "GCC",
-        "16.2.0",
-        "C:/msys64",
-        "TRUE"
-    };
-
-    // Данные второй строки: G++.
-    // Структура массива та же, что и у row1_: значения идут в том же
-    // порядке, что и заголовки столбцов.
-    const char *row2_[] = {
-        "G++",
-        "16.2.0",
-        "C:/msys64",
-        "TRUE"
-    };
-
-    // Добавляем строки в таблицу. table_add_row() создаёт по ячейке-метке
-    // на каждый столбец и размещает их в очередной свободной строке GtkGrid,
-    // увеличивая внутренний счётчик next_row. Вызывать в произвольном порядке
-    // нельзя: строки добавляются последовательно, сверху вниз.
-    table_add_row(table_, row1_);
-    table_add_row(table_, row2_);
+        table_add_row(table_, row_);
+    }
 
     // Возвращаем готовую таблицу. Владение переходит к вызывающему
     // (create_page() → create_notebook() → activate()), который поместит

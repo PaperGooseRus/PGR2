@@ -61,7 +61,7 @@ echo ==========================================
 
 gcc %CFLAGS% %GTK_CFLAGS% %PROJECT_CFLAGS% ^
     -o bin\main.exe ^
-    main.c gui\activate.c gui\table\table.c gui\tabe\tabe1.c core\system\system.c ^
+    main.c gui\activate.c gui\table\table.c gui\tabe\tabe1.c gui\tabe\tabe2.c core\system\system.c ^
     %GTK_LIBS% ^
     -mwindows
 
