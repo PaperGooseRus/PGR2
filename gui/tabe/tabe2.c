@@ -34,35 +34,35 @@ GtkWidget* create_filling_tab2(void) {
         "GCC",
         system_get_version("gcc"),
         system_get_path("gcc"),
-        (system_check_program("gcc") == TRUE) ? "TRUE" : "FALSE"
+        (system_get_path("gcc") != NULL) ? "TRUE" : "FALSE"
     };
     
     const char *row2_[] = {
         "G++",
         system_get_version("g++"),
         system_get_path("g++"),
-        (system_check_program("g++") == TRUE) ? "TRUE" : "FALSE"
+        (system_get_path("g++") != NULL) ? "TRUE" : "FALSE"
     };
 
     const char *row3_[] = {
         "GIT",
         system_get_version("git"),
         system_get_path("git"),
-        (system_check_program("git") == TRUE) ? "TRUE" : "FALSE"
+        (system_get_path("git") != NULL) ? "TRUE" : "FALSE"
     };
 
     const char *row4_[] = {
         "PYTHON",
         system_get_version("python"),
         system_get_path("python"),
-        (system_check_program("python") == TRUE) ? "TRUE" : "FALSE"
+        (system_get_path("python") != NULL) ? "TRUE" : "FALSE"
     };
 
     const char *row5_[] = {
         "CALNG",
         system_get_version("clang"),
         system_get_path("clang"),
-        (system_check_program("clang")) ? "TRUE" : "FALSE"
+        (system_get_path("clang") != NULL) ? "TRUE" : "FALSE"
     };
 
     // Добавляем строки в таблицу. table_add_row() создаёт по ячейке-метке

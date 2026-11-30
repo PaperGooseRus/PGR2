@@ -268,7 +268,7 @@ GtkWidget* create_filling_tab1(void) {
             tools_[index],
             system_get_version(tools_[index]),
             system_get_path(tools_[index]),
-            (system_check_program(tools_[index]) == TRUE) ? "TRUE" : "FALSE"
+            (system_get_path(tools_[index]) != NULL) ? "TRUE" : "FALSE"
         };
 
         table_add_row(table_, row_);
